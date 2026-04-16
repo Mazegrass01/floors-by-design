@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Floors by Design — A curation of the world's most refined architectural surfaces. Premium flooring for residences and commercial spaces across the UAE."/>
+  <title>Floors by Design — Architectural Flooring, UAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-container": "#e1dfdc",
+            "on-secondary-container": "#626360",
+            "on-primary-fixed-variant": "#474746",
+            "on-secondary-fixed-variant": "#464745",
+            "on-surface-variant": "#444748",
+            "surface-tint": "#5f5e5e",
+            "on-tertiary-container": "#848482",
+            "secondary-fixed": "#e4e2df",
+            "surface-container-high": "#e9e8e8",
+            "primary": "#010101",
+            "on-surface": "#1b1c1c",
+            "tertiary-fixed-dim": "#c7c6c4",
+            "tertiary-container": "#1b1c1b",
+            "primary-container": "#1c1c1c",
+            "outline-variant": "#c4c7c7",
+            "secondary": "#5e5e5c",
+            "background": "#fbf9f9",
+            "tertiary-fixed": "#e3e2df",
+            "on-tertiary-fixed": "#1b1c1a",
+            "inverse-primary": "#c8c6c5",
+            "inverse-surface": "#303031",
+            "secondary-fixed-dim": "#c7c6c3",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#1b1c1a",
+            "on-background": "#1b1c1c",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#e5e2e1",
+            "tertiary": "#000100",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#858484",
+            "surface-container-highest": "#e4e2e2",
+            "surface-dim": "#dbdada",
+            "surface": "#fbf9f9",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#1b1b1b",
+            "on-tertiary-fixed-variant": "#464745",
+            "surface-variant": "#e4e2e2",
+            "surface-container-low": "#f5f3f3",
+            "outline": "#747878",
+            "surface-bright": "#fbf9f9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f2f0f0",
+            "surface-container": "#efeded",
+            "primary-fixed-dim": "#c8c6c5",
+            "error-container": "#ffdad6"
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+            lg: "0px",
+            xl: "0px",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Noto Serif", "Georgia", "serif"],
+            body: ["Newsreader", "Georgia", "serif"],
+            label: ["Manrope", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .justified-editorial { text-align: justify; text-justify: inter-word; }
+    .glass-nav { background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .glass-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+    /* Skip link for keyboard accessibility */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 9999;
+      background: #010101;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: top 0.15s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(251,249,249,0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+
+    /* Hover / focus states */
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #010101;
+      outline-offset: 3px;
+    }
+
+    /* Product tile hover */
+    .product-tile .overlay {
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-tile:hover .overlay,
+    .product-tile:focus-within .overlay {
+      transform: translateY(0);
+    }
+    .product-tile img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-tile:hover img,
+    .product-tile:focus-within img {
+      transform: scale(1.08);
+    }
+
+    /* Announcement bar */
+    .announcement-bar {
+      background: #1c1c1c;
+      color: #fbf9f9;
+      text-align: center;
+      padding: 10px 1rem;
+      font-family: Manrope, system-ui, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white">
+
+  <!-- Skip navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="banner" aria-label="Site announcement">
+    Complimentary consultation available across the UAE &nbsp;·&nbsp; Dubai · Abu Dhabi · Sharjah
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="sticky top-0 z-50 glass-nav w-full" role="navigation" aria-label="Main navigation">
+    <div class="flex justify-between items-center w-full px-6 md:px-10 py-5 max-w-[1600px] mx-auto">
+
+      <!-- Left nav links (desktop) -->
+      <div class="flex-1 flex gap-8 items-center">
+        <a class="text-[0.72rem] tracking-[0.16em] uppercase font-label text-on-surface opacity-60 hover:opacity-100 transition-opacity duration-200 hidden md:block" href="#collections">Collections</a>
+        <a class="text-[0.72rem] tracking-[0.16em] uppercase font-label text-on-surface opacity-60 hover:opacity-100 transition-opacity duration-200 hidden md:block" href="#materials">Materials</a>
+      </div>
+
+      <!-- Wordmark — centered -->
+      <a href="/" aria-label="Floors by Design — home" class="text-[1.1rem] font-bold tracking-[0.2em] text-primary font-headline whitespace-nowrap">
+        FLOORS BY DESIGN
+      </a>
+
+      <!-- Right nav links (desktop) + icons -->
+      <div class="flex-1 flex justify-end gap-6 items-center">
+        <a class="text-[0.72rem] tracking-[0.16em] uppercase font-label text-on-surface opacity-60 hover:opacity-100 transition-opacity duration-200 hidden md:block" href="#gallery">Gallery</a>
+        <a class="text-[0.72rem] tracking-[0.16em] uppercase font-label text-on-surface opacity-60 hover:opacity-100 transition-opacity duration-200 hidden md:block" href="#journal">Journal</a>
+
+        <!-- Icon actions (desktop) -->
+        <div class="hidden md:flex gap-4 ml-2" aria-label="Site actions">
+          <button class="text-on-surface opacity-70 hover:opacity-100 transition-opacity" aria-label="Search">
+            <span class="material-symbols-outlined text-[1.25rem]" aria-hidden="true">search</span>
+          </button>
+          <button class="text-on-surface opacity-70 hover:opacity-100 transition-opacity" aria-label="Account">
+            <span class="material-symbols-outlined text-[1.25rem]" aria-hidden="true">person</span>
+          </button>
+          <button class="text-on-surface opacity-70 hover:opacity-100 transition-opacity" aria-label="Wishlist">
+            <span class="material-symbols-outlined text-[1.25rem]" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+
+        <!-- Hamburger (mobile) -->
+        <button id="menu-toggle" class="md:hidden text-on-surface opacity-70 hover:opacity-100 transition-opacity" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="material-symbols-outlined text-[1.4rem]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button id="menu-close" class="absolute top-6 right-6 text-on-surface opacity-70 hover:opacity-100" aria-label="Close menu">
+      <span class="material-symbols-outlined text-[1.6rem]" aria-hidden="true">close</span>
+    </button>
+    <nav class="flex flex-col items-center gap-8" aria-label="Mobile navigation links">
+      <a class="text-[1rem] tracking-[0.2em] uppercase font-label text-on-surface" href="#collections" onclick="closeMobileMenu()">Collections</a>
+      <a class="text-[1rem] tracking-[0.2em] uppercase font-label text-on-surface" href="#materials" onclick="closeMobileMenu()">Materials</a>
+      <a class="text-[1rem] tracking-[0.2em] uppercase font-label text-on-surface" href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+      <a class="text-[1rem] tracking-[0.2em] uppercase font-label text-on-surface" href="#journal" onclick="closeMobileMenu()">Journal</a>
+      <a class="text-[1rem] tracking-[0.2em] uppercase font-label text-on-surface" href="#contact" onclick="closeMobileMenu()">Contact</a>
+    </nav>
+    <div class="flex gap-6 mt-8">
+      <button class="text-on-surface opacity-70" aria-label="Search">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+      </button>
+      <button class="text-on-surface opacity-70" aria-label="Account">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+      </button>
+      <button class="text-on-surface opacity-70" aria-label="Wishlist">
+        <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ── Hero Section ─────────────────────────────────────────── -->
+    <section class="relative h-screen w-full overflow-hidden" aria-label="Hero">
+      <img
+        class="absolute inset-0 w-full h-full object-cover"
+        alt="Luxurious minimalist penthouse interior with expansive light oak hardwood flooring and floor-to-ceiling windows overlooking a sunset cityscape"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRq_wfPmJ931erglw2NjHh3NwkZ4kGWX-wX6Cm6uUZboyKtihMBgw3Xg4c0cKxHGRLL6UUzE3TWNZ-2O68DSjh-WG6WQFGp8TVkzKiNV_6DHCQ9StLIyaVGWY_WBzAmk2pvUUfYvehoLGwQpbPYReEd6ZtCwWBqT_7-LShmyHPguKpzMnox7XpvLAtvEkY676engOJOo4dQWvaJsA3QCvvt2UC4aVrfbi1qaV2XdKfw2TwnxhtB7Y3mmJVIM8bqutEh9qdRfWC_Q"
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-black/15" aria-hidden="true"></div>
+      <div class="absolute inset-0 flex flex-col justify-end items-center pb-20 md:pb-28 text-center px-6">
+        <p class="font-label text-[0.72rem] tracking-[0.32em] uppercase text-white/90 mb-5">Established Architectural Integrity</p>
+        <h1 class="font-headline text-[3rem] md:text-[5rem] lg:text-[6rem] text-white leading-none tracking-tight mb-8">Grounding the Vision.</h1>
+        <button class="bg-primary text-white font-label text-[0.72rem] tracking-[0.16em] uppercase py-4 px-12 hover:bg-primary-container transition-colors duration-300 active:scale-[0.98]">
+          Explore the Anthology
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Trade / B2B Split Section ────────────────────────────── -->
+    <section id="materials" class="flex flex-col md:flex-row w-full bg-surface" aria-label="Trade and architectural services">
+      <!-- Image -->
+      <div class="w-full md:w-1/2 h-[480px] md:h-[600px] overflow-hidden">
+        <img
+          class="w-full h-full object-cover grayscale brightness-90"
+          alt="Close-up of architectural blueprints and hardwood floor samples on a sleek dark marble table with precise natural lighting"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4Ypx4B1zv4ImtnjJ8FcqMI3tZ7BPuMyb3O2XIRyYOeybJs5YwvaU1I9Ujm4XXxMmkOY3DNzlgagI6a74QevQcv6dr0IFsyAMhFcO4RWzaHG_c-jRrV3u6sLAem2Oq0bERwHanj44PIkhPJEZlSSW-O64vtUPQtwtxovSonRhs1XJdKqa6jgfSYIE9jU2eCs1QNpGoJIfF9pLFsOmSyacM0h7O_Ikla7I6Otk0TqNkOGRQw6K1BEi4Qe4a7N81GW7IopYskT-okQ"
+          width="960"
+          height="600"
+          loading="lazy"
+        />
+      </div>
+      <!-- Text -->
+      <div class="w-full md:w-1/2 flex flex-col justify-center px-10 md:px-20 lg:px-28 py-20 bg-surface">
+        <p class="font-label text-[0.72rem] tracking-[0.22em] uppercase text-on-surface-variant mb-4">For the Visionaries</p>
+        <h2 class="font-headline text-[2rem] md:text-[2.5rem] leading-tight text-primary mb-8">Architectural Specification &amp; Bespoke Trade Solutions.</h2>
+        <div class="space-y-5 max-w-md">
+          <p class="font-body text-[1.1rem] leading-relaxed text-on-surface">We provide architects and interior designers with technical precision and curated materiality. Our floors are designed to be the silent foundation of your structural masterpiece.</p>
+          <p class="font-body text-[1rem] leading-relaxed italic opacity-75">Request our master catalog and timber grade index for professional reference.</p>
+          <div class="pt-5">
+            <a class="inline-block border-b border-primary pb-1 font-label text-[0.72rem] tracking-[0.16em] uppercase hover:opacity-50 transition-opacity duration-200" href="#contact">Inquire for Trade</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Hardwood Feature Section ──────────────────────────────── -->
+    <section class="relative w-full h-[600px] md:h-[820px] flex items-center justify-center overflow-hidden" aria-label="The Hardwood Collective">
+      <img
+        class="absolute inset-0 w-full h-full object-cover"
+        alt="Modern sunlit living room featuring wide-plank walnut flooring with soft shadows from large palm leaf silhouettes"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyzPNZ7nkEkztObAFdlM85jn4t8gf97bAC_Jb_lPkRDMKqvSvV-mev_XHW-2NkF5nPkeHbNMXnXERyYROiA2wDPuUsYpILM-thMIfBEDgHulUGP70v2i32ZOul_idDh3bz8vpt3VDBFsVUkFZCY-iLkjBZJVj6FE73DXVnrB5giN-DZxp_zqjAMfBQCwE_htl2GNCtv0vmEKVFNlXQ330ggr9-eiqWqZ6xNumO96_3MbBcfBNFoXRDlgDWrlvV9CdOL-depxm6BQ"
+        width="1920"
+        height="820"
+        loading="lazy"
+      />
+      <div class="relative z-10 mx-6 p-10 md:p-16 glass-card border border-white/20 text-center max-w-3xl w-full">
+        <h2 class="font-headline text-[1.75rem] md:text-[3rem] text-white mb-5">The Hardwood Collective</h2>
+        <p class="text-white font-body text-lg mb-8 max-w-lg mx-auto">Sustainably sourced, artisan-milled timbers that age with grace and structural character.</p>
+        <button class="bg-white text-primary font-label text-[0.72rem] tracking-[0.16em] uppercase py-4 px-12 hover:bg-surface-container-lowest transition-colors duration-300">
+          Shop Hardwood
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Product Grid: 4-column Zero-Gutter ────────────────────── -->
+    <section id="collections" class="py-20 md:py-28" aria-label="Curated floor collections">
+      <div class="max-w-[1440px] mx-auto mb-12 px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
+          <div>
+            <p class="font-label text-[0.72rem] tracking-[0.22em] uppercase text-on-surface-variant mb-2">Curated Selections</p>
+            <h2 class="font-headline text-[2rem] md:text-[2.5rem] text-primary">Foundational Textures.</h2>
+          </div>
+          <a class="font-label text-[0.72rem] tracking-[0.16em] uppercase border-b border-primary pb-1 hover:opacity-50 transition-opacity duration-200 self-start sm:self-auto" href="#">View All Collections</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-outline-variant/10" role="list">
+
+        <!-- Product 1 -->
+        <article class="product-tile group relative overflow-hidden bg-surface-container-low cursor-pointer" role="listitem" tabindex="0" aria-label="Alpine Oak — Noorden Collection">
+          <img
+            class="w-full aspect-[4/5] object-cover"
+            alt="Light Scandinavian-style oak flooring sample with subtle grain patterns and matte finish"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBTcMTRUGFZlEtCyypsv6toQsgwS6d2qEICzlZu8OU4458xItk4bijtyxkTisSkwBSdYfLcPjIxk0DIx-yKvK82ucBQ-c4Ho5TnEuKtuEO3Kh22PW4-BzhCJy28pCganXjK4bpBpPndUgsD55fP0r3AkPhfEratGtAFPJSrWBWWHgvQnIQm_LHoxrmmrolJEPyYF_huXT-I9x5KNAfGyvC83FPCUBOixktCYtY7p7Grne_IpAvpYQj6ogxTdSmdantLZFlExt9kQ"
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+          <div class="overlay absolute bottom-0 left-0 w-full glass-nav p-5">
+            <p class="font-label text-[0.62rem] tracking-[0.22em] text-on-surface-variant mb-1">Noorden Collection</p>
+            <h3 class="font-headline text-lg">Alpine Oak</h3>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-tile group relative overflow-hidden bg-surface-container-low cursor-pointer" role="listitem" tabindex="0" aria-label="Smoked Umber — Monolith Series">
+          <img
+            class="w-full aspect-[4/5] object-cover"
+            alt="Dark smoked oak flooring samples showcasing rich deep brown tones and architectural texture"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1sxI2Q3-c0_2DgPdihUB1zb3b3XuO4SB821rH9ImGf0Ommtl6kE3YVXZEyXSiPyqtMgWaUFRxz_fAi0IG7OIYzNQVXmLWchgcfsj4eS8fUVAffMu3eMD0oAxlTJJMYuHBaeKe6PXT711bhlCU5y4FAbmL2UkjlbUOXUDya1dnOoDryDjBAiC2N48L1oHHv6HX6NOzV2Uqaohq22tTaDVAZ9Uuryw-09szz26Cy9l-maRCPfQHCYHShCMQhrNHbSYyWw4kKaNzPA"
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+          <div class="overlay absolute bottom-0 left-0 w-full glass-nav p-5">
+            <p class="font-label text-[0.62rem] tracking-[0.22em] text-on-surface-variant mb-1">Monolith Series</p>
+            <h3 class="font-headline text-lg">Smoked Umber</h3>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-tile group relative overflow-hidden bg-surface-container-low cursor-pointer" role="listitem" tabindex="0" aria-label="Maison Herringbone — Heritage Collection">
+          <img
+            class="w-full aspect-[4/5] object-cover"
+            alt="Traditional herringbone patterned wood floor in a warm honey oak finish with elegant lighting"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2WTojV-Qr6BQLzJ0VdZdnmflAVZecewryFCCobuiGHzVQTuM26wRp1qSOr-jRn4QsSQLKZLq4RIyD3yG_lXGiAQ6f8K2Eea72xcH3dWRRLbaQwvS3_5Jq1qB47iiSp-CpgS5Thg4h2LRvfFbwuR828USpNDzSEPploNNkAOg8kbf4msIS9J386hogPJaJLrzdtwLgYtVKV9RYjE0kVeUc8DFi2MOXZ3pOJI0_Q0PvODsAw6YbLclu3a5DJoQKkHcwZmZReKQUZg"
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+          <div class="overlay absolute bottom-0 left-0 w-full glass-nav p-5">
+            <p class="font-label text-[0.62rem] tracking-[0.22em] text-on-surface-variant mb-1">Heritage Collection</p>
+            <h3 class="font-headline text-lg">Maison Herringbone</h3>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-tile group relative overflow-hidden bg-surface-container-low cursor-pointer" role="listitem" tabindex="0" aria-label="Brutalist Slate — Stone Archive">
+          <img
+            class="w-full aspect-[4/5] object-cover"
+            alt="Light grey stone porcelain tiles with natural vein patterns for a contemporary floor"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcJPvUkWpRiSC-_0DQsv4ctnOR4AUTvvdRXfj3K2cmmP9QAa7QoUrXEwj5r4xfY52v3mE0gULJVSwq8eLwvB1A8rYrahLxaDwcWrsp2ZH39abd64tFqUSCd4dVRJg33HxESzo-9796wT4hdQ0cJ-Q__A9atTTmOkyjHjSw7RpQ02x2sZRUd4cNKpT9qUgEzxa0ZZXKqvFZpwqCDoR9LcR7DyEH9GA2Ot4rN_I2Uzy7dpkeynw9x2ETXVwE5zXEtjuk_i1tVKX_6Q"
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+          <div class="overlay absolute bottom-0 left-0 w-full glass-nav p-5">
+            <p class="font-label text-[0.62rem] tracking-[0.22em] text-on-surface-variant mb-1">Stone Archive</p>
+            <h3 class="font-headline text-lg">Brutalist Slate</h3>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── About / Editorial Section ─────────────────────────────── -->
+    <section class="py-24 md:py-36 bg-primary-container text-white" aria-label="About Floors by Design">
+      <div class="max-w-4xl mx-auto px-6 md:px-10 text-center">
+        <p class="font-label text-[0.72rem] tracking-[0.32em] uppercase opacity-50 mb-10">The Architectural Archivist</p>
+        <h2 class="font-headline text-[2.25rem] md:text-[3rem] leading-tight mb-14">Architectural integrity<br>in every fibre.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 text-left">
+          <blockquote class="font-body text-xl italic opacity-85 leading-relaxed">
+            "We don't just sell floors. We provide the horizontal canvas upon which life and architecture unfold. Every knot and grain is a testament to time and design intent."
+          </blockquote>
+          <div class="space-y-5">
+            <p class="font-body text-lg justified-editorial opacity-75">Our ethos is rooted in the belief that flooring is the most permanent element of interior architecture. By focusing on longevity and technical excellence, we ensure that our materials do not merely inhabit a space, but define it for generations.</p>
+            <p class="font-body text-lg justified-editorial opacity-75">From sourcing sustainable European timber to employing artisan milling techniques, our process is rigorous, transparent, and unapologetically high-end.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Bespoke Consultation: 3-column Grid ───────────────────── -->
+    <section id="contact" class="py-20 md:py-28 bg-surface px-6 md:px-10" aria-label="Our services">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="mb-12">
+          <p class="font-label text-[0.72rem] tracking-[0.22em] uppercase text-on-surface-variant mb-3">What We Offer</p>
+          <h2 class="font-headline text-[2rem] md:text-[2.5rem] text-primary">Precision at every stage.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-outline-variant/20">
+
+          <!-- Service 1 -->
+          <article class="p-12 md:p-16 border-b md:border-b-0 md:border-r border-outline-variant/20 flex flex-col justify-between min-h-[420px] md:min-h-[450px]">
+            <span class="material-symbols-outlined text-4xl text-on-surface" aria-hidden="true">architecture</span>
+            <div>
+              <h3 class="font-headline text-2xl mb-4">Technical Mapping</h3>
+              <p class="font-body text-on-surface-variant leading-relaxed">Precise layout plans and moisture testing to ensure structural perfection across every room and climate.</p>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="p-12 md:p-16 border-b md:border-b-0 md:border-r border-outline-variant/20 flex flex-col justify-between min-h-[420px] md:min-h-[450px] bg-white">
+            <span class="material-symbols-outlined text-4xl text-on-surface" aria-hidden="true">brush</span>
+            <div>
+              <h3 class="font-headline text-2xl mb-4">Bespoke Finishes</h3>
+              <p class="font-body text-on-surface-variant leading-relaxed">Custom color matching and surface texturing for unique project requirements and interior visions.</p>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="p-12 md:p-16 flex flex-col justify-between min-h-[420px] md:min-h-[450px]">
+            <span class="material-symbols-outlined text-4xl text-on-surface" aria-hidden="true">local_shipping</span>
+            <div>
+              <h3 class="font-headline text-2xl mb-4">Global Sourcing</h3>
+              <p class="font-body text-on-surface-variant leading-relaxed">Exclusive access to rare timber lots and premium stone quarries worldwide, delivered directly to UAE project sites.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Gallery Teaser ─────────────────────────────────────────── -->
+    <section id="gallery" class="py-20 md:py-28 bg-surface-container-low px-6 md:px-10" aria-label="Gallery preview">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6 mb-10">
+          <div>
+            <p class="font-label text-[0.72rem] tracking-[0.22em] uppercase text-on-surface-variant mb-2">Project Gallery</p>
+            <h2 class="font-headline text-[2rem] md:text-[2.5rem] text-primary">Floors in context.</h2>
+          </div>
+          <a class="font-label text-[0.72rem] tracking-[0.16em] uppercase border-b border-primary pb-1 hover:opacity-50 transition-opacity duration-200 self-start sm:self-auto" href="#">View Full Gallery</a>
+        </div>
+        <div class="grid grid-cols-12 gap-0">
+          <div class="col-span-12 md:col-span-7 h-[400px] md:h-[560px] overflow-hidden">
+            <img
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+              alt="Elegant living space with wide-plank light oak flooring and minimal Scandinavian furniture"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRq_wfPmJ931erglw2NjHh3NwkZ4kGWX-wX6Cm6uUZboyKtihMBgw3Xg4c0cKxHGRLL6UUzE3TWNZ-2O68DSjh-WG6WQFGp8TVkzKiNV_6DHCQ9StLIyaVGWY_WBzAmk2pvUUfYvehoLGwQpbPYReEd6ZtCwWBqT_7-LShmyHPguKpzMnox7XpvLAtvEkY676engOJOo4dQWvaJsA3QCvvt2UC4aVrfbi1qaV2XdKfw2TwnxhtB7Y3mmJVIM8bqutEh9qdRfWC_Q"
+              width="840"
+              height="560"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-span-12 md:col-span-5 grid grid-rows-2 h-[400px] md:h-[560px]">
+            <div class="overflow-hidden h-[200px] md:h-full">
+              <img
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+                alt="Herringbone parquet floor detail in warm oak tones with dramatic architectural shadows"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2WTojV-Qr6BQLzJ0VdZdnmflAVZecewryFCCobuiGHzVQTuM26wRp1qSOr-jRn4QsSQLKZLq4RIyD3yG_lXGiAQ6f8K2Eea72xcH3dWRRLbaQwvS3_5Jq1qB47iiSp-CpgS5Thg4h2LRvfFbwuR828USpNDzSEPploNNkAOg8kbf4msIS9J386hogPJaJLrzdtwLgYtVKV9RYjE0kVeUc8DFi2MOXZ3pOJI0_Q0PvODsAw6YbLclu3a5DJoQKkHcwZmZReKQUZg"
+                width="600"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div class="overflow-hidden h-[200px] md:h-full">
+              <img
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+                alt="Dark smoked oak floor in a contemporary dining room with moody lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1sxI2Q3-c0_2DgPdihUB1zb3b3XuO4SB821rH9ImGf0Ommtl6kE3YVXZEyXSiPyqtMgWaUFRxz_fAi0IG7OIYzNQVXmLWchgcfsj4eS8fUVAffMu3eMD0oAxlTJJMYuHBaeKe6PXT711bhlCU5y4FAbmL2UkjlbUOXUDya1dnOoDryDjBAiC2N48L1oHHv6HX6NOzV2Uqaohq22tTaDVAZ9Uuryw-09szz26Cy9l-maRCPfQHCYHShCMQhrNHbSYyWw4kKaNzPA"
+                width="600"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer class="bg-surface py-20 md:py-28 px-6 md:px-12 border-t-0" id="journal">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-14 max-w-[1440px] mx-auto">
+
+      <!-- Brand -->
+      <div class="sm:col-span-2 md:col-span-1">
+        <div class="text-base font-bold tracking-[0.2em] text-primary font-headline mb-6">FLOORS BY DESIGN</div>
+        <p class="font-body text-[0.875rem] opacity-55 leading-relaxed max-w-xs">A curation of the world's most refined architectural surfaces. Designed for permanency.</p>
+        <address class="not-italic mt-6 font-label text-[0.7rem] tracking-[0.1em] opacity-55 leading-loose">
+          Dubai Design District, Building 6<br/>
+          Dubai, United Arab Emirates<br/>
+          <a href="tel:+97144000000" class="hover:opacity-100 transition-opacity">+971 4 400 0000</a>
+        </address>
+      </div>
+
+      <!-- Resources -->
+      <nav aria-label="Resources links">
+        <p class="font-label text-[0.68rem] tracking-[0.22em] uppercase text-on-surface-variant mb-5">Resources</p>
+        <ul class="flex flex-col gap-3">
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">The Monograph</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Sustainably Sourced</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Installation Guide</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Technical Specs</a></li>
+        </ul>
+      </nav>
+
+      <!-- Client Services -->
+      <nav aria-label="Client services links">
+        <p class="font-label text-[0.68rem] tracking-[0.22em] uppercase text-on-surface-variant mb-5">Client Services</p>
+        <ul class="flex flex-col gap-3">
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Bespoke Consultations</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Shipping &amp; Returns</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Trade Programme</a></li>
+          <li><a class="font-label text-[0.75rem] tracking-[0.1em] text-on-surface opacity-70 hover:opacity-100 transition-opacity duration-200" href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <!-- Subscribe -->
+      <div>
+        <p class="font-label text-[0.68rem] tracking-[0.22em] uppercase text-on-surface-variant mb-5">Subscribe</p>
+        <p class="font-body text-[0.875rem] opacity-55 mb-6 leading-relaxed">Join our architectural journal for project highlights and material releases.</p>
+        <form class="relative border-b border-outline-variant" onsubmit="handleSubscribe(event)" novalidate>
+          <label for="email-subscribe" class="sr-only">Email address</label>
+          <input
+            id="email-subscribe"
+            class="w-full bg-transparent border-none py-2 px-0 text-[0.75rem] tracking-[0.1em] focus:ring-0 placeholder:text-on-surface-variant placeholder:opacity-40 font-label"
+            placeholder="EMAIL ADDRESS"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 font-label text-[0.65rem] tracking-[0.2em] uppercase hover:opacity-50 transition-opacity">
+            Join
+          </button>
+        </form>
+        <p id="subscribe-msg" class="font-label text-[0.65rem] tracking-[0.1em] mt-2 opacity-70 hidden" aria-live="polite"></p>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="max-w-[1440px] mx-auto mt-20 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
+      <p class="font-label text-[0.62rem] tracking-[0.1em] opacity-40">© 2025 Floors by Design. Architectural integrity.</p>
+      <nav class="flex gap-6 md:gap-8" aria-label="Social media links">
+        <a class="font-label text-[0.62rem] tracking-[0.1em] opacity-40 hover:opacity-90 transition-opacity" href="#" aria-label="Floors by Design on Instagram">Instagram</a>
+        <a class="font-label text-[0.62rem] tracking-[0.1em] opacity-40 hover:opacity-90 transition-opacity" href="#" aria-label="Floors by Design on Pinterest">Pinterest</a>
+        <a class="font-label text-[0.62rem] tracking-[0.1em] opacity-40 hover:opacity-90 transition-opacity" href="#" aria-label="Floors by Design on LinkedIn">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile menu ───────────────────────────────────────────────
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose  = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuClose.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileMenu);
+    menuClose.addEventListener('click', closeMobileMenu);
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
+    });
+
+    // ── Subscribe form ────────────────────────────────────────────
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('email-subscribe');
+      const msg   = document.getElementById('subscribe-msg');
+      if (!input.value || !input.validity.valid) {
+        msg.textContent = 'Please enter a valid email address.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      msg.textContent = 'Thank you — you are on the list.';
+      msg.classList.remove('hidden');
+      input.value = '';
+    }
+
+    // ── Smooth scroll for anchor links ────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Product tile keyboard enter ───────────────────────────────
+    document.querySelectorAll('.product-tile').forEach(tile => {
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tile.click();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
